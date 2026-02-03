@@ -1,0 +1,205 @@
+\documentclass{article}%
+\usepackage[T1]{fontenc}%
+\usepackage[utf8]{inputenc}%
+\usepackage{lmodern}%
+\usepackage{textcomp}%
+\usepackage{lastpage}%
+\usepackage{geometry}%
+\geometry{margin=1in}%
+\usepackage{tikz}%
+\usepackage{pgfplots}%
+\usepackage{graphicx}%
+%
+\pgfplotsset{compat=1.18}%
+
+        \title{\Huge \bfseries Shear Force and Bending Moment Analysis}
+        %
+\author{Generated using PyLaTeX}%
+\date{\today}%
+%
+\begin{document}%
+\normalsize%
+\maketitle%
+\newpage%
+\tableofcontents%
+\newpage%
+\section{Introduction}%
+\label{sec:Introduction}%
+This report presents the shear force and bending moment analysis of a simply supported beam using force data read from an Excel file.%
+\subsection{Beam Description}%
+\label{subsec:BeamDescription}%
+The beam considered in this analysis is a simply supported beam, with supports provided at both ends allowing rotation but restricting vertical displacement.%
+
+
+\begin{figure}[h!]%
+\centering%
+\includegraphics[width=0.8\textwidth]{beam.png}%
+\caption{Simply Supported Beam}%
+\end{figure}
+
+%
+\subsection{Data Source}%
+\label{subsec:DataSource}%
+The force and bending moment values are read directly from the provided Excel file.
+
+%
+\section{Input Data}%
+\label{sec:InputData}%
+\begin{center}%
+\begin{tabular}{|c|c|c|}%
+\hline%
+\textbf{x (m)}&\textbf{Shear Force (kN)}&\textbf{Bending Moment (kN·m)}\\%
+\hline%
+0.0&45&0.0\\%
+\hline%
+1.5&36&60.75\\%
+\hline%
+3.0&27&108.0\\%
+\hline%
+4.5&18&141.75\\%
+\hline%
+6.0&9&162.0\\%
+\hline%
+7.5&0&168.75\\%
+\hline%
+9.0&{-}9&162.0\\%
+\hline%
+10.5&{-}18&141.75\\%
+\hline%
+12.0&27&108.0\\%
+\hline%
+13.5&{-}36&60.75\\%
+\hline%
+15.0&{-}45&0.0\\%
+\hline%
+\end{tabular}%
+\end{center}
+
+%
+\section{Analysis}%
+\label{sec:Analysis}%
+\subsection{Shear Force Diagram}%
+\label{subsec:ShearForceDiagram}%
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=16cm,
+    height=10cm,
+    xlabel={Beam Length (m)},
+    ylabel={Shear Force (kN)},
+    title={Shear Force Diagram},
+    axis lines=middle,
+    ymin=-58.5,
+    ymax=58.5,
+    enlarge y limits={abs=0.6},
+    colormap/jet,
+    colorbar,
+    colorbar style={ylabel=Shear Force (kN)},
+    grid=major
+]
+\addplot [
+    patch,
+    patch type=rectangle,
+    draw=black,
+    line width=0.4pt,
+    fill opacity=0.6,
+    point meta=y
+]
+coordinates {
+(0.0,0) (1.5,0) (1.5,45) (0.0,45)
+(1.5,0) (3.0,0) (3.0,36) (1.5,36)
+(3.0,0) (4.5,0) (4.5,27) (3.0,27)
+(4.5,0) (6.0,0) (6.0,18) (4.5,18)
+(6.0,0) (7.5,0) (7.5,9) (6.0,9)
+(7.5,0) (9.0,0) (9.0,0) (7.5,0)
+(9.0,0) (10.5,0) (10.5,-9) (9.0,-9)
+(10.5,0) (12.0,0) (12.0,-18) (10.5,-18)
+(12.0,0) (13.5,0) (13.5,27) (12.0,27)
+(13.5,0) (15.0,0) (15.0,-36) (13.5,-36)
+};
+\node at (axis cs:0.75,45) [anchor=south] {45};
+\node at (axis cs:2.25,36) [anchor=south] {36};
+\node at (axis cs:3.75,27) [anchor=south] {27};
+\node at (axis cs:5.25,18) [anchor=south] {18};
+\node at (axis cs:6.75,9) [anchor=south] {9};
+\node at (axis cs:8.25,0) [anchor=south] {0};
+\node at (axis cs:9.75,-9) [anchor=north] {-9};
+\node at (axis cs:11.25,-18) [anchor=north] {-18};
+\node at (axis cs:12.75,27) [anchor=south] {27};
+\node at (axis cs:14.25,-36) [anchor=north] {-36};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+%
+\newpage%
+\section*{Analysis}%
+\label{sec:Analysis}%
+\subsection{Bending Moment Diagram}%
+\label{subsec:BendingMomentDiagram}%
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=16cm,
+    height=11cm,
+    xlabel={Beam Length (m)},
+    ylabel={Bending Moment (kN·m)},
+    title={Bending Moment Diagram},
+    axis lines=middle,
+    xmin=-0.44999999999999996,
+    xmax=16.2,
+    ymin=0.0,
+    ymax=252.28124999999997,
+    enlarge y limits={abs=0.1},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    colormap/jet,
+    colorbar,
+    colorbar style={ylabel=Bending Moment (kN·m)},
+    grid=major,
+    tick label style={font=\small}
+]
+\addplot [
+    patch,
+    patch type=rectangle,
+    draw=black,
+    line width=0.4pt,
+    fill opacity=0.6,
+    point meta=y
+]
+coordinates {
+(-0.75,0) (0.75,0) (0.75,0.0) (-0.75,0.0)
+(0.75,0) (2.25,0) (2.25,60.75) (0.75,60.75)
+(2.25,0) (3.75,0) (3.75,108.0) (2.25,108.0)
+(3.75,0) (5.25,0) (5.25,141.75) (3.75,141.75)
+(5.25,0) (6.75,0) (6.75,162.0) (5.25,162.0)
+(6.75,0) (8.25,0) (8.25,168.75) (6.75,168.75)
+(8.25,0) (9.75,0) (9.75,162.0) (8.25,162.0)
+(9.75,0) (11.25,0) (11.25,141.75) (9.75,141.75)
+(11.25,0) (12.75,0) (12.75,108.0) (11.25,108.0)
+(12.75,0) (14.25,0) (14.25,60.75) (12.75,60.75)
+(14.25,0) (15.75,0) (15.75,0.0) (14.25,0.0)
+};
+\node at (axis cs:0.0,10.96875) [anchor=south, font=\small] {0.0};
+\node at (axis cs:1.5,71.71875) [anchor=south, font=\small] {60.75};
+\node at (axis cs:3.0,118.96875) [anchor=south, font=\small] {108.0};
+\node at (axis cs:4.5,152.71875) [anchor=south, font=\small] {141.75};
+\node at (axis cs:6.0,172.96875) [anchor=south, font=\small] {162.0};
+\node at (axis cs:7.5,179.71875) [anchor=south, font=\small] {168.75};
+\node at (axis cs:9.0,172.96875) [anchor=south, font=\small] {162.0};
+\node at (axis cs:10.5,152.71875) [anchor=south, font=\small] {141.75};
+\node at (axis cs:12.0,118.96875) [anchor=south, font=\small] {108.0};
+\node at (axis cs:13.5,71.71875) [anchor=south, font=\small] {60.75};
+\node at (axis cs:15.0,10.96875) [anchor=south, font=\small] {0.0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+%
+\section{Summary}%
+\label{sec:Summary}%
+A Shear Force Diagram (SFD) shows how internal shear force varies along the length of a beam under applied loads. A Bending Moment Diagram (BMD) shows how bending moment varies along the beam and indicates regions of maximum bending.
+
+%
+\end{document}
